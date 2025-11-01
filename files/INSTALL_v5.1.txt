@@ -1,0 +1,57 @@
+# 🚀 GANTT v5.1 - INSTALACE
+
+## KROK 1: IMPORTUJTE 2 MAKRA
+
+Alt+F11 (VBA editor)
+
+**Import File:**
+1. GanttChartMacro_v5.1.bas
+2. GanttWorksheetEvents.bas
+
+## KROK 2: VYGENERUJTE GANTT
+
+Parameters sheet → Generate Gantt Chart
+
+## KROK 3: PŘIDEJTE EVENT DO SHEETU (3 MINUTY)
+
+Po vygenerování uvidíte messagebox s instrukcemi.
+
+**Postup:**
+1. Alt+F11 (VBA editor)
+2. V levém panelu najděte nově vytvořený sheet (např. "20251031_001234")
+3. **Dvojklik** na sheet
+4. Vložte tento kód:
+
+```vba
+Private Sub Worksheet_Change(ByVal Target As Range)
+    Call GanttWorksheetEvents.OnGanttCellChange(Me, Target)
+End Sub
+```
+
+5. Zavřete VBA editor
+
+## ✅ HOTOVO!
+
+Teď když změníte:
+- **Duration** → End Date se přepočítá
+- **Start/End** → Duration se přepočítá
+- **Gantt bary se překreslí automaticky**
+
+---
+
+## 💡 POZNÁMKY:
+
+- **Musíte přidat event do KAŽDÉHO nově vygenerovaného sheetu**
+- Staré sheety nebudou mít auto-recalc (musíte přidat event)
+- Event je potřeba přidat jen jednou, pak funguje navždy
+
+---
+
+## 🎯 OTESTUJTE:
+
+V Gantt sheetu:
+1. Najděte řádek s taskem
+2. Změňte Duration z "2 days" na "5 days"
+3. Stiskněte Enter
+4. ✨ End Date se změní!
+5. ✨ Gantt bar se prodlouží!
